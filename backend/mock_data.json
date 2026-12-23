@@ -1,0 +1,10 @@
+{
+  "properties": [
+    {"id":"austin","name":"Juniper Court","market":"Austin","state":"TX","type":"Garden apartments","units":10,"rent":2000,"occupancy":90,"expenses":5000,"debt":9000,"reserve":600},
+    {"id":"denver","name":"Aspen Row","market":"Denver","state":"CO","type":"Townhomes","units":8,"rent":2400,"occupancy":95,"expenses":4800,"debt":9800,"reserve":700},
+    {"id":"miami","name":"Bayside Flats","market":"Miami","state":"FL","type":"Waterfront apartments","units":12,"rent":2300,"occupancy":92,"expenses":8200,"debt":14600,"reserve":950}
+  ],
+  "fallback": {"austin":[1700,1725,1740],"denver":[1850,1830,1860],"miami":[2450,2475,2500]},
+  "months":["2025-01","2025-02","2025-03"],
+  "rates":[6.8,6.7,6.6]
+}
