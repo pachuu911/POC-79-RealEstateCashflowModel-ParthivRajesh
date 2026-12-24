@@ -151,3 +151,12 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .map-canvas .leaflet-bar a:hover{background:#234b62;color:#fff}
 .map-canvas .leaflet-control-attribution{background:#0b1117eb;color:#cbd5e1!important;font-size:10px}
 .map-canvas .leaflet-control-attribution a{color:#7dd3fc}
+
+/* Keep map attribution readable even when Leaflet loads its default style later. */
+.map-canvas .leaflet-control-attribution {
+  background: #0b1117 !important;
+  color: #cbd5e1 !important;
+}
+.map-canvas .leaflet-control-attribution a {
+  color: #7dd3fc !important;
+}
