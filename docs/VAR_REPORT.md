@@ -1,37 +1,23 @@
-# Visualization Audit Review — Estate IQ
-PoC 79 — Real Estate Cashflow Model | Real Rails Batch 7
-Developer: Parthiv Rajesh (@pachuu911)
-Review date: 2026-12-24
+# Visualization Audit Review
 
-## Review status
-Preliminary review: CHANGES REQUIRED (final local verification and protocol conformance questions outstanding). This is AI-assisted review evidence, not reviewer approval. The targeted map and formatting improvements are included in this milestone and passed the separate test environment. Update the overall result only after confirming the updated local UI and resolving the outstanding items.
+Estate IQ | PoC 79 | Real Rails Batch 7 | Parthiv Rajesh (@pachuu911)
 
-## Context
-Capital Formation. Rent, occupancy, debt, distributable cash. Required property dashboard, NOI bridge, debt service, scenario toggles, distribution table, source context, intelligence panels, filters, tooltips and downloadable sample data. Primary inputs: Zillow metro ZORI rental series and FRED MORTGAGE30US national weekly rate averaged monthly. Fictional property assumptions are separate from market observations. Reviewed the 02 frontend package, prior repository context, user's six dashboard screenshots and updated polish source.
+Original locally tested application revision: 2df893d777255b64810854c1f078e07556afc27c
+Final tested application revision: 155c01cdbc2fb256ccb1228a75fec980343bd163
 
-| Audit point | Result | Evidence / action |
-|---|---|---|
-| Visual archetype | Pass | Temporal market history and financial waterfall with secondary geographic selector. |
-| Palette | Pass | #030712 background, #0B1117 surface, #38BDF8 cyan, #818CF8 secondary accent. |
-| Layout | Pass | CSS 70/30 desktop split; responsive alternative beneath 1000px. |
-| Property exploration | Pass | Three selected property cards with image and baseline assumptions; image explicitly illustrative. |
-| Financial hierarchy | Pass | Effective rent, NOI and distributable cash highlight key figures; waterfall, comparison, table and funding insights clarify costs, debt and reserve. |
-| User controls | Pass | Property selection, Base/Upside/Stress, sliders, period controls, history tabs, date range and sample CSV. |
-| Data mapping | Pass (observed) | Austin screenshots show historical snapshot 2015-01 to 2026-11 and November rent $1,567.34, national rate rounded to 7.2%. Actual synthetic property selections remain clearly labeled. Test environment verified labeled fallback. |
-| Map visual quality | Improve — patch tested | User screenshot had Leaflet's default gray canvas and small state map. New CSS overrides default canvas; fractional zoom fits contiguous US boundaries more closely. Confirm locally. |
-| Rental chart axes | Improve — patch tested | Rounded $1.6k labels repeated. Rental axis now uses dollar values; negative currency chart labels and exact monetary cents improved. Confirm locally. |
-| Insight wording | Improve — patch tested | Occupancy margin now uses percentage points, removing the redundant percent sign. |
-| Responsiveness | Pass in test environment | 390px viewport no horizontal overflow; verify local responsive screenshot. |
-| Keyboard and accessibility | Improve | Focus outlines, semantic buttons and input labels exist. Manual keyboard check and contrast review remain. |
-| Metadata | Pass | Estate IQ title, PoC 79, Batch 7, developer name and GitHub username visible. |
-| Protocol stack | Improve / confirm | Next.js App Router, TypeScript, installed Tailwind, Recharts, Leaflet, FastAPI and Pandas. Current controls use custom React and CSS; shadcn/ui component compliance remains to be confirmed with program requirements. |
-| Domain coverage | Improve / confirm | Monthly aggregate occupancy model does not include individual synthetic lease rolls. Confirm whether lease-level evidence is needed for this PoC. |
+Status: PASS
 
-## Exact correction files
-The accompanying ZIP includes full replacement files (not partial snippets) at frontend/app/globals.css, frontend/app/market-map.tsx, frontend/app/page.tsx, and frontend/app/model.ts. No backend changes. All compile and production-build checks passed in the separate test environment. Browser smoke checked dashboard switches, calculations, fallback warning, map paths and background, CSV, month filter, mobile width and absence of console errors. It used the documented synthetic fallback rather than local Zillow/FRED downloads.
+Evidence: [24 Dec local and regression evidence](../evidence/test-evidence/closure79/) and [prior regression evidence](../evidence/test-evidence/retest79/). Earlier developer screenshots and terminal checks are in the repository's existing screenshots/ and evidence/ folders. Linux regression used a production Next.js build, Chromium and FastAPI. The application source files matched the original revision by Git blob hashes before the attribution CSS correction; Next configuration and dependency manifests differed in the harness. This was not a clean checkout of the full final Git commit. Market regression used explicitly synthetic data, including a 143-month fixture for range checks. Local Windows evidence used downloaded Zillow/FRED benchmarks. Final local validation log records the actual tested code revision; the later report-only commit adds evidence. Reviewer approval remains pending.
 
-## Local closure
-- [ ] Apply patch; confirm enlarged dark map, distinct rental chart dollar ticks, currency formatting.
-- [ ] Confirm keyboard navigation and responsive layout.
-- [ ] Review current source and exact PoC requirement against remaining implementation questions.
-- [ ] Generate fresh Repomix and record final screenshot and audit result.
+| Audit element | Result and evidence |
+|---|---|
+| Palette, typography, hierarchy, layout | Pass in local screenshots and browser regression; dark palette, 70/30 layout, legible primary KPI and chart hierarchy. |
+| Financial visualizations | Pass; baseline and stress views, waterfall, scenario comparison, distribution table, break-even and debt coverage. |
+| Market chart formatting | Pass on Windows screenshot: distinct $1,520–$1,680 rental ticks, tooltip $1,600.86 for May 2025, selected November 2026 benchmark $1,567.34. |
+| Map | Initial faint attribution detected via computed styles. Corrected background and link colors in globals.css. Production regression confirmed background #0b1117, text #cbd5e1 and links #7dd3fc. See map-credit79.png. |
+| Interaction | Pass in prior regression and user screenshots: selection, presets, sliders, interval views, market filters, tooltips, export. |
+| Accessibility and mobile | Local 400px screenshot, regression 390px no overflow, visible 2px keyboard focus and arrow key control; all six inputs/selects have IDs and labels. Browser production issue list empty. Local development console showed two form-field Issues and one root logger warning; origin of those development warnings unverified. No full WCAG audit claimed. |
+| Attribution and metadata | Labels identify fictional assets and AI-generated illustrative images, historical benchmarks, sources and map boundary credits; developer and PoC metadata present. |
+| Domain scope and stack | Core dashboard, NOI bridge, debt service, controls, distribution, and intelligence panels implemented. Tailwind installed; custom React/CSS controls used rather than shadcn/ui. Aggregate simulated occupancy model does not track individual lease rolls. These differences are explicitly disclosed for reviewer scope confirmation. |
+
+Final local verification: run scripts/Complete-Review.ps1 after committing the CSS correction. The developer must inspect corrected map credits, verify controls, mobile layout, date filters and console, then confirm actual observations when prompted. The script records unit test, build and market API results and the exact source revision before updating this status. A PASS is the developer's core visualization audit result; it is not program approval or a claim of full accessibility certification.

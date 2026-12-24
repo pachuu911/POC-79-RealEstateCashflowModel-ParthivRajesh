@@ -1,0 +1,49 @@
+['Effective rent\n$18,000\nper month\n+$0 vs base\nOperating income (NOI)\n$13,000\nper month\n+$0 vs base\nDistributable cash\n$3,400\nper month\n+$0 vs base']
+70% METRIC	BASELINE	SCENARIO
+Scheduled rent	$20,000	$20,000
+Vacancy loss	-$2,000	-$6,000
+Effective rent	$18,000	$14,000
+Operating expenses	-$5,000	-$5,000
+Net operating income	$13,000	$9,000
+Debt service	-$9,000	-$9,000
+Cash before reserves	$4,000	$0
+Reserve target	-$600	-$600
+Net after reserve target	$3,400	-$600
+Distributable cash	$3,400	$0
+Funding shortfall	$0	$600
+"Property","Juniper Court","Austin, TX"
+"Data status","Simulated property and assumptions","USD per month"
+"Metric","Baseline","Scenario"
+"Occupancy percent","90","90"
+"Rent per unit","2000","2000"
+"Scheduled rent","20000","20000"
+"Vacancy loss","-2000","-2000"
+"Effective rent","18000","18000"
+"Operating expenses","-5000","-5000"
+"Net operating income","13000","13000"
+"Debt service","-9000","-9000"
+"Cash before reserves","4000","4000"
+"Reserve target","-600","-600"
+"Net after reserve target","3400","3400"
+"Distributable cash","3400","3400"
+"Funding shortfall","0","0"
+"Break-even occupancy before reserves (%)","70","70"
+Map background and vector paths verified.
+1Y 3 M81,211.25C214,180,347,148.75,480,117.5C613,86.25,746,5
+3Y 3 M81,211.25C214,180,347,148.75,480,117.5C613,86.25,746,5
+10Y 3 M81,211.25C214,180,347,148.75,480,117.5C613,86.25,746,5
+All 3 M81,211.25C214,180,347,148.75,480,117.5C613,86.25,746,5
+METRIC	BASELINE	SCENARIO
+Scheduled rent	$27,600	$27,600
+Vacancy loss	-$2,208	-$2,208
+Effective rent	$25,392	$25,392
+Operating expenses	-$8,200	-$8,200
+Net operating income	$17,192	$17,192
+Debt service	-$14,600	-$14,600
+Cash before reserves	$2,592	$2,592
+Reserve target	-$950	-$950
+Net after reserve target	$1,642	$1,642
+Distributable cash	$1,642	$1,642
+Funding shortfall	$0	$0
+No browser console errors.
+PASS: baseline, synthetic warning, stress, reset, annualized, CSV, map, city selection, rate tab, month selection, mobile overflow, no JS exceptions.

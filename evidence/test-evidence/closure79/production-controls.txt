@@ -1,0 +1,7 @@
+Form fields: [{'tag': 'INPUT', 'id': 'occupancy', 'name': '', 'labels': ['Occupancy\n90%']}, {'tag': 'INPUT', 'id': 'rent', 'name': '', 'labels': ['Rent per unit / month\n$2,000']}, {'tag': 'INPUT', 'id': 'expenses', 'name': '', 'labels': ['Operating costs / month\n$5,000']}, {'tag': 'INPUT', 'id': 'debt', 'name': '', 'labels': ['Debt service / month\n$9,000']}, {'tag': 'INPUT', 'id': 'reserve', 'name': '', 'labels': ['Reserve target / month\n$600']}, {'tag': 'SELECT', 'id': 'month-picker', 'name': '', 'labels': ['Explore a historical observation']}]
+Missing id and name: 0
+Issues: []
+Map credits: {'text': 'Boundaries: US Atlas / US Census 2017', 'bg': 'rgb(11, 17, 23)', 'color': 'rgb(203, 213, 225)', 'link': 'rgb(125, 211, 252)'}
+Focused occupancy outline: rgb(56, 189, 248) solid 2px
+Arrow keyboard change confirmed
+Custom CSV 70% verified: baseline 3400, scenario 0, shortfall 600

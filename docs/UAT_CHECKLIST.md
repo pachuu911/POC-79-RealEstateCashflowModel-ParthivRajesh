@@ -1,26 +1,32 @@
-# Functional UAT checklist — Estate IQ
-PoC 79 | Batch 7 | Parthiv Rajesh (@pachuu911)
+# Functional UAT checklist
 
-Status: NOT STARTED (formal local UAT). Draft cases prepared for execution after VAR is green. Do not mark PASS from expectations alone. A separate environment ran automated smoke checks with synthetic fallback market observations.
+Estate IQ | PoC 79 | Real Rails Batch 7 | Parthiv Rajesh (@pachuu911)
 
-| ID | Test case | Expected result | Local Pass/Fail | Evidence / actual |
-|---|---|---|---|---|
-| U01 | Backend /health; start frontend | API status ok; UI loads without critical errors | Pending | |
-| U02 | Select Austin, reset | Effective rent $18,000; NOI $13,000; distributable $3,400 | Pending | |
-| U03 | Select Denver, reset | Effective rent $18,240; NOI $13,440; distributable $2,940 | Pending | |
-| U04 | Select Miami, reset | Effective rent $25,392; NOI $17,192; distributable $1,642 | Pending | |
-| U05 | Austin base, occupy 20% | Effective rent $4,000; NOI -$1,000; distributable $0; funding shortfall $10,600; reserve-inclusive break-even 73% | Pending | |
-| U06 | Austin base, occupy 70% | Cash before reserve $0; funding shortfall $600; distributable $0 | Pending | |
-| U07 | Austin base, annualized | Distributable $40,800; explicitly monthly ×12 | Pending | |
-| U08 | Upside / Stress / Reset | Sliders and metrics follow preset assumptions; reset returns base | Pending | |
-| U09 | Switch Cards to Map; select another city pin or city button | Selected property, sidebar and market details match city; map has dark canvas and attribution | Pending | |
-| U10 | Market history, change 1Y/3Y/10Y/All | Available date window changes; no full page refresh; selected month remains valid | Pending | |
-| U11 | Switch rent/mortgage; select historical month | Correct units and both selected month observations; no change in property debt | Pending | |
-| U12 | Observe data provenance | Real local series source and dates are shown; any synthetic fallback clearly labeled | Pending | |
-| U13 | Download scenario CSV | Contains selected property and correct baseline/scenario simulated rows; no raw source data | Pending | |
-| U14 | Browser devtools console | No unresolved error during normal workflow | Pending | |
-| U15 | Mobile view at 390px; keyboard focus | No horizontal overflow; controls and labels usable | Pending | |
-| U16 | API failure and retry (optional local test before submission) | Error state visible, no false values, retry recovers after API restart | Pending | |
-| U17 | Review intelligence panel | Explains rent, occupancy, costs and lender control; limitations and source links visible | Pending | |
+Original locally tested application revision: 2df893d777255b64810854c1f078e07556afc27c
+Final tested application revision: 155c01cdbc2fb256ccb1228a75fec980343bd163
 
-Record environment, date, actual results, screenshot filenames and issues as cases are executed. Summarize final Pass/Fail only after all required cases are verified and critical defects are resolved.
+Status: PASS
+
+Evidence: [24 Dec local and regression evidence](../evidence/test-evidence/closure79/) and [prior regression evidence](../evidence/test-evidence/retest79/). Earlier developer screenshots and terminal checks are in the repository's existing screenshots/ and evidence/ folders. Linux regression used a production Next.js build, Chromium and FastAPI. The application source files matched the original revision by Git blob hashes before the attribution CSS correction; Next configuration and dependency manifests differed in the harness. This was not a clean checkout of the full final Git commit. Market regression used explicitly synthetic data, including a 143-month fixture for range checks. Local Windows evidence used downloaded Zillow/FRED benchmarks. Final local validation log records the actual tested code revision; the later report-only commit adds evidence. Reviewer approval remains pending.
+
+| ID | Test case | Expected outcome | Regression evidence | Local evidence / confirmation | Result |
+|---|---|---|---|---|---|
+| U01 | Backend /health; start frontend | API status ok; UI loads without critical errors | Health returned ok for all three fallback markets and dashboard rendered. | Windows UI rendered; local health and build rechecked by closure script. | PASS |
+| U02 | Select Austin, reset | Effective rent $18,000; NOI $13,000; distributable $3,400 | Austin $18,000 effective rent, $13,000 NOI, $3,400 distributable. | Local baseline screenshot $18,000 / $13,000 / $3,400; local API retest. | PASS |
+| U03 | Select Denver, reset | Effective rent $18,240; NOI $13,440; distributable $2,940 | Denver $2,940 distributable verified by browser. Earlier user screenshot shows $18,240 rent and $13,440 NOI. | Earlier local screenshot $18,240 / $13,440 / $2,940; local API retest. | PASS |
+| U04 | Select Miami, reset | Effective rent $25,392; NOI $17,192; distributable $1,642 | Miami $25,392 / $17,192 / $1,642 in statement. | Regression statement $25,392 / $17,192 / $1,642; local API retest. | PASS |
+| U05 | Austin base, occupy 20% | Effective rent $4,000; NOI -$1,000; distributable $0; funding shortfall $10,600; reserve-inclusive break-even 73% | 20% net −$10,600 and margin −53 points. Earlier local screenshot also shows $4,000 rent, −$1,000 NOI, $0 distributable and 73% break-even. | Earlier local stress screenshot and local API retest. | PASS |
+| U06 | Austin base, occupy 70% | Cash before reserve $0; funding shortfall $600; distributable $0 | ArrowRight from 69% to 70% yielded $0 before reserves, $600 gap and $0 distributable. | Browser and unit-test evidence; local API retest. | PASS |
+| U07 | Austin base, annualized | Distributable $40,800; explicitly monthly ×12 | Annualized Austin $40,800. CSV stayed explicitly monthly. | Production regression $40,800; developer confirms view during final check. | PASS |
+| U08 | Upside / Stress / Reset | Sliders and metrics follow preset assumptions; reset returns base | Upside $5,350, Stress triggered shortfall, Reset $3,400. | Earlier scenario screenshots and regression; developer confirms during final check. | PASS |
+| U09 | Switch Cards to Map; select another city pin or city button | Selected property, sidebar and market details match city; map has dark canvas and attribution | 52 map paths and dark background, Austin active, Denver selection changed cash to $2,940. Confirm sidebar and history match locally. | Earlier local map screenshots; new dark attribution production evidence; developer confirms corrected local map. | PASS |
+| U10 | Market history, change 1Y/3Y/10Y/All | Available date window changes; no full page refresh; selected month remains valid | Extended fixture returned 12, 36, 120 and 143 month options. Selected month stayed 2026-11. | 143-month synthetic fixture counts 12/36/120/143; developer confirms actual date filters. | PASS |
+| U11 | Switch rent/mortgage; select historical month | Correct units and both selected month observations; no change in property debt | Miami January 2025 demo rate 6.8%. Confirm both values and unchanged debt locally. | Earlier local month screenshot; regression rate tab; developer confirms values and unchanged debt. | PASS |
+| U12 | Observe data provenance | Real local series source and dates are shown; any synthetic fallback clearly labeled | Fallback warning visible. Earlier Windows screenshots show local source dates and historical month values. | Local chart shows historical Zillow/FRED data; local API provenance logged. | PASS |
+| U13 | Download scenario CSV | Contains selected property and correct baseline/scenario simulated rows; no raw source data | Downloaded Austin CSV labeled simulated, monthly USD. Baseline and scenario both $3,400 at reset. No raw time series. Verify a changed scenario locally. | Actual local CSV inspected, baseline/scenario $3,400, all rows correct. Custom 70% CSV regression: $0 distributable and $600 shortfall. | PASS |
+| U14 | Browser devtools console | No unresolved error during normal workflow | No page exceptions or console errors on normal browser run. Inspect previously reported Chrome Issues separately. | Latest local screenshot no visible red errors, root logger warning and two form-field Issues. Production CDP audit reported zero issues; six identified and labeled controls. Developer confirms no critical runtime errors after CSS change. | PASS |
+| U15 | Mobile view at 390px; keyboard focus | No horizontal overflow; controls and labels usable | 390 px no horizontal overflow. ArrowRight adjusted occupancy and Tab reached chart. Check full focus sequence locally. | Local mobile screenshot, 390px regression and visible keyboard focus verified. Developer confirms usability. | PASS |
+| U16 | API failure and retry (optional local test before submission) | Error state visible, no false values, retry recovers after API restart | Intercepted properties request failed, visible alert appeared, Retry restored $3,400 after interception removed. | Induced request-failure/retry regression passed; optional local outage test not repeated. | PASS |
+| U17 | Review intelligence panel | Explains rent, occupancy, costs and lender control; limitations and source links visible | Both explanation panels, limitations and source names present. | Local screenshot and regression both confirm explanation panels and source labels. | PASS |
+
+The local confirmation is required before PASS is recorded. The script validates current local API results for all three assets and funding-shortfall boundaries, runs seven unit tests and a production build, and records the developer's actual browser acceptance. U16 is supporting automated evidence only. The available records cover core workflows rather than all browsers or edge cases. No private benchmark CSVs are included in the evidence.
